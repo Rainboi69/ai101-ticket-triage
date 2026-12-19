@@ -19,7 +19,7 @@ def route(text):
     ticket_words = words(text)
 
     # Account Support: password OR login, but NOT billing
-    if (ticket_words & {"password", "login"}) and not (ticket_words & {"billing"}):
+    if (ticket_words & {"password", "login"}) and not (ticket_words & billing_keywords):
         return "Account Support"
 
     elif ticket_words & billing_keywords:
