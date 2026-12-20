@@ -1,34 +1,48 @@
+
 # Training tickets for the AI101 ticket triage project
 
 training_tickets = [
     # Billing
-    "My payment failed",
-    "I need a copy of my invoice",
-    "I would like a refund",
-    "My billing information is incorrect",
+    {"text": "My payment failed", "category": "Billing"},
+    {"text": "I need a copy of my invoice", "category": "Billing"},
+    {"text": "I would like a refund", "category": "Billing"},
+    {"text": "My billing information is incorrect", "category": "Billing"},
 
     # Account Support
-    "I cannot reset my password",
-    "My login is not working",
-    "I forgot my password",
-    "I cannot access my account",
+    {"text": "I cannot reset my password", "category": "Account Support"},
+    {"text": "My login is not working", "category": "Account Support"},
+    {"text": "I forgot my password", "category": "Account Support"},
+    {"text": "I cannot access my account", "category": "Account Support"},
 
     # Bug
-    "The app keeps freezing",
-    "The application is crashing",
-    "I keep getting an error",
-    "The website freezes when I open it",
+    {"text": "The app keeps freezing", "category": "Bug"},
+    {"text": "The application is crashing", "category": "Bug"},
+    {"text": "I keep getting an error", "category": "Bug"},
+    {"text": "The website freezes when I open it", "category": "Bug"},
 
     # Other / Needs Review
-    "What are your store hours?",
-    "I have a question about your services",
-    "Where can I find more information?",
-    "I need help with something else",
+    {"text": "What are your store hours?", "category": "Other / Needs Review"},
+    {"text": "I have a question about your services", "category": "Other / Needs Review"},
+    {"text": "Where can I find more information?", "category": "Other / Needs Review"},
+    {"text": "I need help with something else", "category": "Other / Needs Review"},
 ]
 
+test_tickets = [
+    {"text": "My card was charged twice", "category": "Billing"},
+    {"text": "I need help signing into my account", "category": "Account Support"},
+    {"text": "The mobile app crashes on startup", "category": "Bug"},
+    {"text": "I received an invoice for the wrong amount", "category": "Billing"},
+    {"text": "I can't log in after changing my password", "category": "Account Support"},
+    {"text": "The page keeps freezing when I submit the form", "category": "Bug"},
+    {"text": "Can you explain your return policy?", "category": "Other / Needs Review"},
+    {"text": "My subscription payment was declined", "category": "Billing"},
+]
 
 def load_tickets(split):
     if split == "train":
         return training_tickets
+
+    if split == "test":
+        return test_tickets
 
     raise ValueError(f"Unknown dataset split: {split}")

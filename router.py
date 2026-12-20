@@ -4,7 +4,7 @@ import string
 
 # Define keyword categories
 billing_keywords = {"payment", "invoice", "refund", "billing"}
-bug_keywords = {"freezing", "crashing", "error"}
+bug_keywords = {"freezing", "freezes", "crashing", "error"}
 
 
 # Convert text into a set of lowercase words
@@ -19,7 +19,7 @@ def route(text):
     ticket_words = words(text)
 
     # Account Support: password OR login, but NOT billing
-    if (ticket_words & {"password", "login"}) and not (ticket_words & billing_keywords):
+    if (ticket_words & {"password", "login", "access"}) and not (ticket_words & billing_keywords):
         return "Account Support"
 
     elif ticket_words & billing_keywords:
