@@ -76,6 +76,6 @@ print("\nBaseline training accuracy:", f"{baseline_train_accuracy:.2%}")
 print("Baseline test accuracy:", f"{baseline_test_accuracy:.2%}")
 
 
-# Show test mistakes
-print("\nTest mistakes:")
-show_mistakes(route, test_tickets)
+# Show training mistakes
+print("\nTraining mistakes:")
+show_mistakes(route, train_tickets)

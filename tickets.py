@@ -25,6 +25,11 @@ training_tickets = [
     {"text": "I have a question about your services", "category": "Other / Needs Review"},
     {"text": "Where can I find more information?", "category": "Other / Needs Review"},
     {"text": "I need help with something else", "category": "Other / Needs Review"},
+    
+    # Additional training examples
+    {"text": "I was charged twice for my subscription", "category": "Billing"},
+    {"text": "I cannot sign in after resetting my password", "category": "Account Support"},
+    {"text": "The application crashes when I submit a payment", "category": "Bug"},
 ]
 
 test_tickets = [
