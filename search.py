@@ -1,4 +1,8 @@
-# Define a small maze
+
+from collections import deque
+
+
+# Define the maze
 maze = [
     ["S", ".", "."],
     ["#", "#", "."],
@@ -6,14 +10,13 @@ maze = [
 ]
 
 
-# Print the maze
-for row in maze:
-    print(" ".join(row))
-    
+# Find valid neighboring positions
 def neighbors(maze, state):
+    rows = len(maze)
+    cols = len(maze[0])
+
     row, col = state
 
-# Check directions in this order: up, down, left, right
     directions = [
         (-1, 0),  # Up
         (1, 0),   # Down
@@ -21,21 +24,115 @@ def neighbors(maze, state):
         (0, 1)    # Right
     ]
 
-    valid_neighbors = []
+    result = []
 
-    for row_change, col_change in directions:
-        new_row = row + row_change
-        new_col = col + col_change
+    for dr, dc in directions:
+        new_row = row + dr
+        new_col = col + dc
 
-        # Check that the new position is inside the maze
-        if 0 <= new_row < len(maze) and 0 <= new_col < len(maze[0]):
-
-            # Check that the position is not a wall
+        if 0 <= new_row < rows and 0 <= new_col < cols:
             if maze[new_row][new_col] != "#":
-                valid_neighbors.append((new_row, new_col))
+                result.append((new_row, new_col))
 
-    return valid_neighbors
-    
-    
-print("Neighbors from (0, 0):", neighbors(maze, (0, 0)))
-print("Neighbors from (2, 2):", neighbors(maze, (2, 2)))
+    return result
+
+
+# Breadth-First Search
+def bfs(maze, start, goal):
+    frontier = deque([start])
+    visited = {start}
+    parent = {start: None}
+
+    explored_count = 0
+    max_frontier_size = 1
+
+    while frontier:
+        current = frontier.popleft()
+        explored_count += 1
+
+        if current == goal:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+
+            path.reverse()
+            return path, explored_count, max_frontier_size
+
+        for neighbor in neighbors(maze, current):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                parent[neighbor] = current
+                frontier.append(neighbor)
+
+        max_frontier_size = max(
+            max_frontier_size, len(frontier)
+        )
+
+    return None, explored_count, max_frontier_size
+
+
+# Depth-First Search
+def dfs(maze, start, goal):
+    frontier = [start]
+    visited = {start}
+    parent = {start: None}
+
+    explored_count = 0
+    max_frontier_size = 1
+
+    while frontier:
+        current = frontier.pop()
+        explored_count += 1
+
+        if current == goal:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+
+            path.reverse()
+            return path, explored_count, max_frontier_size
+
+        for neighbor in neighbors(maze, current):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                parent[neighbor] = current
+                frontier.append(neighbor)
+
+        max_frontier_size = max(
+            max_frontier_size, len(frontier)
+        )
+
+    return None, explored_count, max_frontier_size
+
+
+# Run the search tests
+if __name__ == "__main__":
+
+    start = (0, 0)
+    goal = (2, 2)
+
+    print("Maze:")
+    for row in maze:
+        print(row)
+
+    print("\nBFS Results:")
+    bfs_path, bfs_explored, bfs_frontier = bfs(
+        maze, start, goal
+    )
+
+    print("BFS path:", bfs_path)
+    print("BFS moves:", len(bfs_path) - 1 if bfs_path else "No path")
+    print("BFS states explored:", bfs_explored)
+    print("BFS maximum frontier size:", bfs_frontier)
+
+    print("\nDFS Results:")
+    dfs_path, dfs_explored, dfs_frontier = dfs(
+        maze, start, goal
+    )
+
+    print("DFS path:", dfs_path)
+    print("DFS moves:", len(dfs_path) - 1 if dfs_path else "No path")
+    print("DFS states explored:", dfs_explored)
+    print("DFS maximum frontier size:", dfs_frontier)
